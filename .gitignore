@@ -1,1 +1,26 @@
-/vendor/
+# Python scripts (AI-generated deployment/debug helpers)
+*.py
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Composer
+vendor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
