@@ -20,7 +20,7 @@ A full-stack e-commerce single-page application built as part of the **Scandiweb
 |---|---|
 | **Frontend** | React 19 (Class Components), React Router v7, CSS Modules, Vite |
 | **Backend** | PHP 8.1+, GraphQL (webonyx/graphql-php), FastRoute |
-| **Database** | MySQL 8 |
+| **Database** | MySQL 5.6 (via Docker) |
 | **Package Manager** | Composer (PHP), npm (JS) |
 
 ---
@@ -88,8 +88,12 @@ scandiweb/
 
 - PHP 8.1+
 - Composer
-- MySQL 8+
+- Docker (for MySQL 5.6)
 - Node.js 18+ & npm
+
+> **Why Docker for MySQL?**
+> MySQL 5.6 is EOL and no longer available in Ubuntu's official package repositories.
+> Running it via Docker is the cleanest cross-platform solution.
 
 ---
 
@@ -120,11 +124,23 @@ DB_USER=root
 DB_PASS=your_password
 ```
 
-### 3. Database setup
+### 3. Start MySQL 5.6 via Docker
 
 ```bash
-# Create the database and tables
-mysql -u root -p < schema.sql
+# Pull and run MySQL 5.6 container
+docker run -d \
+  --name scandiweb-mysql \
+  -e MYSQL_ROOT_PASSWORD=root \
+  -e MYSQL_DATABASE=scandiweb_store \
+  -p 3306:3306 \
+  mysql:5.6
+```
+
+Then import the schema:
+
+```bash
+# Wait a few seconds for MySQL to start, then:
+docker exec -i scandiweb-mysql mysql -uroot -proot scandiweb_store < schema.sql
 ```
 
 Optionally seed with sample data:
@@ -132,6 +148,14 @@ Optionally seed with sample data:
 ```bash
 php seed.php
 ```
+
+> Update `.env` with:
+> ```
+> DB_HOST=127.0.0.1
+> DB_PORT=3306
+> DB_USER=root
+> DB_PASS=root
+> ```
 
 ### 4. Start the PHP dev server
 
